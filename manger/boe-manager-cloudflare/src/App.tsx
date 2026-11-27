@@ -149,7 +149,7 @@ const supabaseRest = {
     });
     const data = await res.json();
     if (!res.ok) {
-      throw new Error(data.error_description || data.msg || 'Identifiants incorrects.');
+throw new Error(`Erreur ${res.status} : ${data.error_code || ''} ${data.msg || data.error_description || data.message || ''}`);
     }
     return data;
   },
